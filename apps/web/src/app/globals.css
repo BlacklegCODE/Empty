@@ -163,40 +163,86 @@ html.light .text-indigo-300 {
   color: #4338ca !important;
 }
 
+html.light .text-emerald-200,
 html.light .text-emerald-300 {
   color: #047857 !important;
 }
 
+html.light .text-amber-200,
 html.light .text-amber-300 {
   color: #b45309 !important;
 }
 
+html.light .text-rose-200,
+html.light .text-rose-300 {
+  color: #be123c !important;
+}
+
+html.light .text-sky-200,
+html.light .text-sky-300 {
+  color: #0369a1 !important;
+}
+
+html.light .text-violet-200,
+html.light .text-violet-300 {
+  color: #6d28d9 !important;
+}
+
+html.light .bg-slate-950,
 html.light .bg-slate-950\/60,
 html.light .bg-slate-950\/65,
 html.light .bg-slate-950\/70,
 html.light .bg-slate-950\/75,
 html.light .bg-slate-950\/80,
 html.light .bg-slate-950\/85,
+html.light .bg-slate-950\/90,
+html.light .bg-slate-900,
+html.light .bg-slate-900\/40,
+html.light .bg-slate-900\/50,
 html.light .bg-slate-900\/60,
 html.light .bg-slate-900\/70,
-html.light .bg-slate-900\/80 {
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/90 {
   background-color: #f8fafc !important;
 }
 
 html.light .border-slate-800,
 html.light .border-slate-800\/70,
 html.light .border-slate-800\/80,
+html.light .border-slate-800\/90,
 html.light .border-slate-700,
 html.light .border-slate-700\/70,
 html.light .border-slate-700\/80 {
   border-color: #cbd5e1 !important;
 }
 
-/* Preserve deep-space contrast inside the Star Map canvas in Light mode */
+html.light .tutor-scroll {
+  scrollbar-color: rgba(8, 145, 178, 0.45) rgba(226, 232, 240, 0.7);
+}
+
+html.light .tutor-scroll::-webkit-scrollbar-track {
+  background: rgba(226, 232, 240, 0.7);
+}
+
+/* Keep 3D Star Map canvas deep-space while using crisp black text on light pills in Light mode */
 html.light .bg-\[\#02050d\] {
   background-color: #070b16 !important;
 }
 
-html.light .bg-\[\#02050d\] .text-slate-200 {
-  color: #e2e8f0 !important;
+html.light .bg-\[\#02050d\] .bg-slate-950\/85,
+html.light .bg-\[\#02050d\] .bg-slate-950\/90 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+html.light .bg-\[\#02050d\] .border-slate-700,
+html.light .bg-\[\#02050d\] .border-slate-700\/70,
+html.light .bg-\[\#02050d\] .border-slate-800\/90 {
+  border-color: rgba(148, 163, 184, 0.7) !important;
+}
+
+html.light .bg-\[\#02050d\] .text-slate-100,
+html.light .bg-\[\#02050d\] .text-slate-200,
+html.light .bg-\[\#02050d\] .text-slate-300,
+html.light .bg-\[\#02050d\] .text-slate-400 {
+  color: #0f172a !important;
 }

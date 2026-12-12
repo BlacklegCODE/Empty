@@ -1,9 +1,21 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Bot, History, MessageSquarePlus, Send, Sparkles, User } from "lucide-react";
+import {
+  Bot,
+  History,
+  MessageSquarePlus,
+  Mic,
+  MicOff,
+  Send,
+  Sparkles,
+  Square,
+  User,
+  Volume2,
+} from "lucide-react";
 import { useAppState } from "@/context/AppStateContext";
 import { generateTutorReply, LANGUAGE_LABELS } from "@/data/mockCurriculum";
+import { useSpeechTutor } from "@/hooks/useSpeechTutor";
 import { apiClient, getStoredToken } from "@/lib/api/client";
 import { SupportedLanguage, TutorMessage } from "@/types/gapguru";
 
@@ -59,6 +71,16 @@ export default function TutorPage() {
   const [sending, setSending] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const {
+    ttsSupported,
+    sttSupported,
+    speakingMessageId,
+    isListening,
+    voiceError,
+    toggleSpeak,
+    stopSpeaking,
+    toggleListening,
+  } = useSpeechTutor(profile.preferredLanguage);
 
   const selectedSubject =
     subjects.find((s) => s.id === selectedSubjectId)?.name ?? subjects[0].name;
@@ -101,6 +123,7 @@ export default function TutorPage() {
   }, [tutorMessages, sending]);
 
   const handleSelectSession = (s: PastSessionSummary) => {
+    stopSpeaking();
     setSessionId(s.id);
     setSelectedSubjectId(s.subject_id);
     setTutorMessages(s.messages);
@@ -108,6 +131,7 @@ export default function TutorPage() {
   };
 
   const handleNewConversation = () => {
+    stopSpeaking();
     setSessionId(null);
     setTutorMessages([{ ...WELCOME_MESSAGE, language: profile.preferredLanguage }]);
     setAiError(null);
@@ -329,8 +353,38 @@ export default function TutorPage() {
                   }`}
                 >
                   <div className="whitespace-pre-line">{renderFormattedText(m.content)}</div>
-                  <div className="mt-1.5 font-mono text-[10px] text-slate-500">
-                    {m.language.toUpperCase()} · {m.timestamp}
+                  <div className="mt-2 flex items-center justify-between gap-3 font-mono text-[10px] text-slate-500">
+                    <span>
+                      {m.language.toUpperCase()} · {m.timestamp}
+                    </span>
+                    {m.role === "assistant" && ttsSupported && (
+                      <button
+                        type="button"
+                        onClick={() => toggleSpeak(m.id, m.content, m.language)}
+                        aria-label={
+                          speakingMessageId === m.id
+                            ? "Stop reading aloud"
+                            : "Listen to explanation"
+                        }
+                        className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-medium transition ${
+                          speakingMessageId === m.id
+                            ? "border-cyan-400/60 bg-cyan-500/20 text-cyan-200"
+                            : "border-slate-700/80 bg-slate-900/80 text-slate-300 hover:border-cyan-400/40 hover:text-cyan-200"
+                        }`}
+                      >
+                        {speakingMessageId === m.id ? (
+                          <>
+                            <Square className="h-2.5 w-2.5 fill-current" />
+                            Stop
+                          </>
+                        ) : (
+                          <>
+                            <Volume2 className="h-3 w-3" />
+                            Listen
+                          </>
+                        )}
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -351,6 +405,11 @@ export default function TutorPage() {
             {aiError && (
               <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200">
                 {aiError}
+              </div>
+            )}
+            {voiceError && (
+              <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs text-amber-200">
+                {voiceError}
               </div>
             )}
           </div>
@@ -383,9 +442,37 @@ export default function TutorPage() {
               aria-label="Ask AI Tutor"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={`Ask ${selectedSubject} question in ${LANGUAGE_LABELS[profile.preferredLanguage].name}...`}
+              placeholder={
+                isListening
+                  ? `Listening in ${LANGUAGE_LABELS[profile.preferredLanguage].name}...`
+                  : `Ask ${selectedSubject} question in ${LANGUAGE_LABELS[profile.preferredLanguage].name}...`
+              }
               className="flex-1 rounded-xl border border-slate-700/80 bg-slate-950/80 px-4 py-2.5 text-sm text-slate-100 outline-none focus:border-cyan-400"
             />
+            {sttSupported && (
+              <button
+                type="button"
+                onClick={() =>
+                  toggleListening((transcript) =>
+                    setInput((prev) => (prev.trim() ? `${prev.trim()} ${transcript}` : transcript))
+                  )
+                }
+                disabled={sending}
+                aria-label={isListening ? "Stop voice input" : "Ask by voice"}
+                title={isListening ? "Stop listening" : "Speak your question"}
+                className={`inline-flex items-center justify-center rounded-xl border px-3 py-2.5 text-xs font-medium transition disabled:opacity-45 ${
+                  isListening
+                    ? "border-rose-400/60 bg-rose-500/20 text-rose-200"
+                    : "border-slate-700/80 bg-slate-900/80 text-slate-300 hover:border-cyan-400/40 hover:text-cyan-200"
+                }`}
+              >
+                {isListening ? (
+                  <MicOff className="h-4 w-4 animate-pulse" />
+                ) : (
+                  <Mic className="h-4 w-4" />
+                )}
+              </button>
+            )}
             <button
               type="submit"
               disabled={!input.trim() || sending}
