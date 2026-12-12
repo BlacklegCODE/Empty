@@ -43,6 +43,8 @@ GapGuru is a 24-hour hackathon MVP for college and university students, featurin
    npm run dev
    ```
 
+   
+
 ## Specifications
 - [SRS_GapGuru_Final.md](docs/SRS_GapGuru_Final.md) — 24-hour execution specification
 - [PRD_GapGuru_Final.md](docs/PRD_GapGuru_Final.md) — Product requirements
