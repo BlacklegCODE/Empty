@@ -1,3 +1,6 @@
+
+
+
 "use client";
 
 import Link from "next/link";
@@ -8,6 +11,7 @@ import {
   Bot,
   BrainCircuit,
   Compass,
+  GraduationCap,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -29,6 +33,7 @@ const NAV_ITEMS = [
   { href: "/mindtrace", label: "MINDTRACE", icon: BrainCircuit },
   { href: "/mindtrace/map", label: "Star Map", icon: Orbit },
   { href: "/tutor", label: "AI Tutor", icon: Bot },
+  { href: "/reversed-teacher", label: "Reversed Teacher", icon: GraduationCap },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 

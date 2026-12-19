@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-
+from app.api.v1.endpoints.reversed_teacher import router as reversed_teacher_router
 from app.api.v1.router import router as v1_router
 from app.core.config import settings
 from app.core.errors import (
@@ -70,3 +70,4 @@ async def global_exception_handler(request: Request, exc: Exception):
 
 
 app.include_router(v1_router)
+app.include_router(reversed_teacher_router)
